@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tips HP · Rillzy Dex</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="container header-wrap">
+    <a href="index.html" class="logo">RILLZY DEX</a>
+    <nav>
+      <a href="tips.html" class="active">Tips HP</a>
+      <a href="whatsapp.html">WhatsApp</a>
+      <a href="smart-tv.html">Smart TV</a>
+      <a href="aplikasi.html">Aplikasi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container" style="padding:2rem 1.2rem">
+  <div class="breadcrumb"><a href="index.html">HOME</a> › KATEGORI</div>
+  <h1 style="margin-bottom:2rem;color:var(--sekunder)">Tips & Tutorial HP</h1>
+  <div class="grid-dua">
+    <main id="kat-list"></main>
+    <aside>
+      <div class="sidebar-box">
+        <h3>Kategori Lain</h3>
+        <div class="sidebar-item"><a href="whatsapp.html">✅ WhatsApp</a></div>
+        <div class="sidebar-item"><a href="smart-tv.html">✅ Smart TV</a></div>
+        <div class="sidebar-item"><a href="aplikasi.html">✅ Aplikasi</a></div>
+        <div class="sidebar-item"><a href="teknologi.html">✅ Teknologi</a></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Rillzy Dex · Blog Tips Teknologi, HP & Aplikasi</p>
+</footer>
+
+<script>
+const ARTICLES = [
+  { file:'sinyal-hp-lemah.html',    kat:'Dicas & Tutorial', waktu:'3 Minggu Lalu', judul:'Sinyal HP Lemah? 9 Cara Meningkatkan Koneksi Internet', desc:'HP kamu cuma punya satu batang sinyal, internet sering putus, atau telepon sering gagal? Berikut panduan lengkapnya.' },
+  { file:'wifi-gratis.html',        kat:'Dicas & Tutorial', waktu:'4 Minggu Lalu', judul:'Cara Mendapatkan Wi-Fi Gratis: 7 Cara Aman Terhubung ke Jaringan', desc:'Tips praktis untuk mendapatkan akses internet gratis tanpa membahayakan data pribadimu.' },
+  { file:'hp-panas.html',           kat:'Dicas & Tutorial', waktu:'4 Minggu Lalu', judul:'HP Sering Panas? 10 Penyebab & Cara Mengatasinya', desc:'HP bisa panas meskipun tidak kamu pakai berat, ini penyebab dan solusi mudahnya.' },
+  { file:'baterai-hp.html',         kat:'Dicas & Tutorial', waktu:'1 Bulan Lalu', judul:'10 Fitur "Tidak Berguna" Yang Menguras Baterai HP Kamu', desc:'Banyak fitur yang aktif secara default dan menghabiskan daya tanpa kamu sadari.' },
+  { file:'internet-gratis.html',    kat:'Dicas & Tutorial', waktu:'1 Bulan Lalu', judul:'Cara Mendapatkan Internet Gratis di HP', desc:'Panduan lengkap mendapatkan akses internet tanpa biaya.' }
+];
+
+document.getElementById('kat-list').innerHTML = ARTICLES.map(a => `
+  <article class="artikel-card">
+    <div class="artikel-gambar"></div>
+    <div class="artikel-isi">
+      <div class="artikel-kat">> ${a.kat} · ${a.waktu}</div>
+      <h2><a href="${a.file}">${a.judul}</a></h2>
+      <p class="artikel-desc">${a.desc}</p>
+    </div>
+  </article>
+`).join('');
+</script>
+</body>
+</html>

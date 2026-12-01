@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rillzy Dex · Blog Teknologi & Tips HP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="container header-wrap">
+    <a href="index.html" class="logo">RILLZY DEX</a>
+    <nav>
+      <a href="tips.html">Tips HP</a>
+      <a href="whatsapp.html">WhatsApp</a>
+      <a href="smart-tv.html">Smart TV</a>
+      <a href="aplikasi.html">Aplikasi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <section class="hero">
+    <div class="kategori-tag">TERMINAL › Dicas & Tutorial · 3 Minggu Lalu</div>
+    <h1><a href="sinyal-hp-lemah.html">Sinyal HP Lemah? 9 Cara Meningkatkan Koneksi Internet</a></h1>
+    <p>HP kamu cuma punya satu batang sinyal, internet sering putus, atau telepon sering gagal? Berikut panduan lengkapnya.</p>
+  </section>
+
+  <div class="grid-dua">
+    <main>
+      <h2 style="margin-bottom:1.5rem">Artikel Terbaru</h2>
+      <div id="artikel-list"></div>
+      <div class="pagination" id="pagination"></div>
+    </main>
+    <aside>
+      <div class="sidebar-box">
+        <h3>Artikel Populer</h3>
+        <div class="sidebar-item"><a href="nonton-film.html">Aplikasi Terbaik Nonton Film & Serial Gratis</a></div>
+        <div class="sidebar-item"><a href="internet-gratis.html">Cara Mendapatkan Internet Gratis di HP</a></div>
+        <div class="sidebar-item"><a href="nonton-tv.html">5 Aplikasi Terbaik Nonton TV di HP</a></div>
+        <div class="sidebar-item"><a href="wa-terhapus.html">Cara Mengembalikan Chat & File WhatsApp Yang Terhapus</a></div>
+        <div class="sidebar-item"><a href="iptv-terbaik.html">Rekomendasi IPTV Terbaik 2026</a></div>
+      </div>
+      <div class="sidebar-box">
+        <h3>Kategori</h3>
+        <div class="sidebar-item"><a href="tips.html">✅ Tips & Tutorial HP</a></div>
+        <div class="sidebar-item"><a href="whatsapp.html">✅ WhatsApp</a></div>
+        <div class="sidebar-item"><a href="smart-tv.html">✅ Smart TV</a></div>
+        <div class="sidebar-item"><a href="aplikasi.html">✅ Aplikasi</a></div>
+        <div class="sidebar-item"><a href="teknologi.html">✅ Teknologi</a></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Rillzy Dex · Blog Tips Teknologi, HP & Aplikasi</p>
+  <p style="margin-top:.6rem">Kontak: moonstarstore001@gmail.com</p>
+</footer>
+
+<script>
+const ARTICLES = [
+  { file:'sinyal-hp-lemah.html',    kat:'Dicas & Tutorial', waktu:'3 Minggu Lalu', judul:'Sinyal HP Lemah? 9 Cara Meningkatkan Koneksi Internet', desc:'HP kamu cuma punya satu batang sinyal, internet sering putus, atau telepon sering gagal? Berikut panduan lengkapnya.' },
+  { file:'aplikasi-mata-mata.html', kat:'Teknologi', waktu:'4 Minggu Lalu', judul:'Cara Mendeteksi Aplikasi Mata-mata di HP: 5 Tanda & Cara Melindungi Diri', desc:'Ketahui ciri-ciri HP yang terpasang aplikasi pengintai dan langkah untuk mengamankan perangkatmu.' },
+  { file:'wifi-gratis.html',        kat:'Dicas & Tutorial', waktu:'4 Minggu Lalu', judul:'Cara Mendapatkan Wi-Fi Gratis: 7 Cara Aman Terhubung ke Jaringan', desc:'Tips praktis untuk mendapatkan akses internet gratis tanpa membahayakan data pribadimu.' },
+  { file:'hp-panas.html',           kat:'Dicas & Tutorial', waktu:'4 Minggu Lalu', judul:'HP Sering Panas? 10 Penyebab & Cara Mengatasinya', desc:'HP bisa panas meskipun tidak kamu pakai berat, ini penyebab dan solusi mudahnya.' },
+  { file:'baterai-hp.html',         kat:'Dicas & Tutorial', waktu:'1 Bulan Lalu', judul:'10 Fitur "Tidak Berguna" Yang Menguras Baterai HP Kamu', desc:'Banyak fitur yang aktif secara default dan menghabiskan daya tanpa kamu sadari.' },
+  { file:'internet-gratis.html',    kat:'Dicas & Tutorial', waktu:'1 Bulan Lalu', judul:'Cara Mendapatkan Internet Gratis di HP', desc:'Panduan lengkap mendapatkan akses internet tanpa biaya.' },
+  { file:'nonton-film.html',        kat:'Aplikasi', waktu:'1 Bulan Lalu', judul:'Aplikasi Terbaik Nonton Film & Serial Gratis', desc:'Rekomendasi aplikasi streaming legal dan aman.' },
+  { file:'nonton-tv.html',          kat:'Smart TV', waktu:'1 Bulan Lalu', judul:'5 Aplikasi Terbaik Nonton TV di HP', desc:'Nonton TV gratis langsung dari HP kamu.' },
+  { file:'wa-terhapus.html',        kat:'WhatsApp', waktu:'1 Bulan Lalu', judul:'Cara Mengembalikan Chat & File WhatsApp Yang Terhapus', desc:'Chat hilang? Coba cara ini sebelum menyerah.' },
+  { file:'iptv-terbaik.html',       kat:'Smart TV', waktu:'2 Bulan Lalu', judul:'Rekomendasi IPTV Terbaik 2026', desc:'Daftar IPTV legal dan stabil untuk hiburan keluarga.' }
+];
+
+const PER_HALAMAN = 4;
+let halamanAktif = 1;
+
+function renderArtikel(page){
+  halamanAktif = page;
+  const total = ARTICLES.length;
+  const totalPage = Math.ceil(total / PER_HALAMAN);
+  const start = (page-1)*PER_HALAMAN;
+  const items = ARTICLES.slice(start, start+PER_HALAMAN);
+
+  document.getElementById('artikel-list').innerHTML = items.map(a => `
+    <article class="artikel-card">
+      <div class="artikel-gambar"></div>
+      <div class="artikel-isi">
+        <div class="artikel-kat">> ${a.kat} · ${a.waktu}</div>
+        <h2><a href="${a.file}">${a.judul}</a></h2>
+        <p class="artikel-desc">${a.desc}</p>
+      </div>
+    </article>
+  `).join('');
+
+  let pagHTML = '';
+  for(let i=1; i<=totalPage; i++){
+    pagHTML += i===page
+      ? `<span class="aktif">${i}</span>`
+      : `<a href="#" onclick="renderArtikel(${i});return false">${i}</a>`;
+  }
+  if(page < totalPage){
+    pagHTML += `<a href="#" onclick="renderArtikel(${page+1});return false">Selanjutnya ›</a>`;
+  }
+  document.getElementById('pagination').innerHTML = pagHTML;
+}
+
+renderArtikel(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp · Rillzy Dex</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="container header-wrap">
+    <a href="index.html" class="logo">RILLZY DEX</a>
+    <nav>
+      <a href="tips.html">Tips HP</a>
+      <a href="whatsapp.html" class="active">WhatsApp</a>
+      <a href="smart-tv.html">Smart TV</a>
+      <a href="aplikasi.html">Aplikasi</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container" style="padding:2rem 1.2rem">
+  <div class="breadcrumb"><a href="index.html">HOME</a> › KATEGORI</div>
+  <h1 style="margin-bottom:2rem;color:var(--sekunder)">WhatsApp</h1>
+  <div class="grid-dua">
+    <main id="kat-list"></main>
+    <aside>
+      <div class="sidebar-box">
+        <h3>Kategori Lain</h3>
+        <div class="sidebar-item"><a href="tips.html">✅ Tips & Tutorial HP</a></div>
+        <div class="sidebar-item"><a href="smart-tv.html">✅ Smart TV</a></div>
+        <div class="sidebar-item"><a href="aplikasi.html">✅ Aplikasi</a></div>
+        <div class="sidebar-item"><a href="teknologi.html">✅ Teknologi</a></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Rillzy Dex · Blog Tips Teknologi, HP & Aplikasi</p>
+</footer>
+
+<script>
+const ARTICLES = [
+  { file:'wa-terhapus.html', kat:'WhatsApp', waktu:'1 Bulan Lalu', judul:'Cara Mengembalikan Chat & File WhatsApp Yang Terhapus', desc:'Chat hilang? Coba cara ini sebelum menyerah.' }
+];
+document.getElementById('kat-list').innerHTML = ARTICLES.map(a => `
+  <article class="artikel-card">
+    <div class="artikel-gambar"></div>
+    <div class="artikel-isi">
+      <div class="artikel-kat">> ${a.kat} · ${a.waktu}</div>
+      <h2><a href="${a.file}">${a.judul}</a></h2>
+      <p class="artikel-desc">${a.desc}</p>
+    </div>
+  </article>
+`).join('');
+</script>
+</body>
+</html>
