@@ -58,6 +58,24 @@
   <p style="margin-top:.6rem">Kontak: moonstarstore001@gmail.com</p>
 </footer>
 
+<!-- POPUP PROMO WA CHANNEL -->
+<div class="promo-overlay" id="promoOverlay">
+  <div class="promo-box">
+    <button class="promo-close" onclick="tutupPromo()" aria-label="Tutup">✕</button>
+    <div class="promo-icon">📢</div>
+    <h2>Join Saluran WhatsApp!</h2>
+    <p>Dapatkan <span class="highlight">tips teknologi terbaru</span>, trik HP, dan info aplikasi <span class="highlight">langsung di WhatsApp</span>-mu. Gratis & tanpa spam!</p>
+    <a href="https://whatsapp.com/channel/0029Vb7Pa6EHFxP9RTxORh2D"
+       target="_blank"
+       rel="noopener"
+       class="promo-btn"
+       onclick="tutupPromo()">
+      📲 Join Saluran Sekarang
+    </a>
+    <button class="promo-skip" onclick="tutupPromo()">Nanti saja</button>
+  </div>
+</div>
+
 <script>
 const ARTICLES = [
   { file:'sinyal-hp-lemah.html',    kat:'Dicas & Tutorial', waktu:'3 Minggu Lalu', judul:'Sinyal HP Lemah? 9 Cara Meningkatkan Koneksi Internet', desc:'HP kamu cuma punya satu batang sinyal, internet sering putus, atau telepon sering gagal? Berikut panduan lengkapnya.' },
@@ -106,6 +124,30 @@ function renderArtikel(page){
 }
 
 renderArtikel(1);
+
+/* ===== POPUP PROMO WA CHANNEL ===== */
+function tampilPromo(){
+  if(!sessionStorage.getItem('promoWA')){
+    setTimeout(() => {
+      document.getElementById('promoOverlay').classList.add('aktif');
+      sessionStorage.setItem('promoWA', 'sudah');
+    }, 5000);
+  }
+}
+function tutupPromo(){
+  document.getElementById('promoOverlay').classList.remove('aktif');
+}
+document.getElementById('promoOverlay')?.addEventListener('click', function(e){
+  if(e.target === this) tutupPromo();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') tutupPromo();
+});
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', tampilPromo);
+} else {
+  tampilPromo();
+}
 </script>
 </body>
 </html>

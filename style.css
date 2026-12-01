@@ -64,6 +64,80 @@ footer{backdrop-filter:blur(14px);background:rgba(255,255,255,.09);border-top:1p
 .breadcrumb a{color:var(--sekunder);text-decoration:none}
 .detail-page h1{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:1rem;color:var(--sekunder)}
 .detail-page .meta{font-size:.85rem;color:#94A3B8;font-family:monospace;margin-bottom:1.5rem}
+.detail-page h2{font-size:1.3rem;color:var(--utama);margin:1.5rem 0 .8rem}
 .detail-page p{margin-bottom:1rem;color:#E2E8F0}
 .detail-page .box{backdrop-filter:blur(14px);background:rgba(255,255,255,.08);
   border:1px solid var(--batas-kaca);border-radius:18px;padding:1.5rem;margin-bottom:1.5rem}
+
+/* ===== POPUP PROMO WA CHANNEL ===== */
+.promo-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  z-index:9999;display:none;align-items:center;justify-content:center;
+  padding:1.2rem;animation:fadeIn .3s ease
+}
+.promo-overlay.aktif{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.promo-box{
+  background:linear-gradient(145deg,rgba(30,20,60,.98),rgba(15,15,35,.98));
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;padding:2.2rem 2rem 2rem;
+  max-width:420px;width:100%;text-align:center;position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,.6),
+             0 0 40px rgba(255,46,151,.25),
+             0 0 80px rgba(0,240,255,.15);
+  animation:slideUp .45s cubic-bezier(.34,1.56,.64,1);
+  overflow:hidden
+}
+.promo-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--utama),var(--sekunder))
+}
+.promo-close{
+  position:absolute;top:12px;right:12px;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:#fff;font-size:1.2rem;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;transition:.2s;font-family:inherit
+}
+.promo-close:hover{background:rgba(255,46,151,.3);border-color:var(--utama);transform:rotate(90deg)}
+
+.promo-icon{
+  width:70px;height:70px;margin:0 auto 1rem;
+  background:linear-gradient(135deg,var(--utama),var(--sekunder));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;box-shadow:0 8px 25px rgba(255,46,151,.4);
+  animation:pulse 2s ease-in-out infinite
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);box-shadow:0 8px 25px rgba(255,46,151,.4)}
+  50%{transform:scale(1.05);box-shadow:0 8px 35px rgba(0,240,255,.5)}
+}
+
+.promo-box h2{
+  font-size:1.4rem;margin-bottom:.5rem;
+  background:linear-gradient(90deg,var(--utama),var(--sekunder));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.promo-box p{color:#CBD5E1;font-size:.92rem;margin-bottom:1.4rem;line-height:1.6}
+.promo-box .highlight{color:var(--sekunder);font-weight:600}
+
+.promo-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  width:100%;padding:.9rem 1.5rem;border-radius:99px;
+  background:linear-gradient(90deg,var(--utama),var(--sekunder));
+  color:#fff;text-decoration:none;font-weight:700;font-size:1rem;
+  border:none;cursor:pointer;transition:.25s;
+  box-shadow:0 6px 20px rgba(255,46,151,.4)
+}
+.promo-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(255,46,151,.6)
+}
+.promo-skip{
+  display:block;margin-top:.8rem;font-size:.8rem;color:#94A3B8;
+  cursor:pointer;transition:.2s;background:none;border:none;font-family:inherit
+}
+.promo-skip:hover{color:var(--utama)}
